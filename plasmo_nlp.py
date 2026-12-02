@@ -36,7 +36,7 @@ plasmo_nlp_sample_test = pd.read_csv("plasmo_nlp_sample_test.csv")
 
 
 
-with st.expander("View Sample Train Data.Target columns: Class,Activity ; Class(Classification), Activity(Regression)")
+with st.expander("View Sample Train Data.Target columns: Class,Activity ; Class(Classification), Activity(Regression)"):
     st.info("chose rows from below selection box to test model")
     st.dataframe(plasmo_nlp_sample_train, hide_index=True, use_container_width=True)
 
