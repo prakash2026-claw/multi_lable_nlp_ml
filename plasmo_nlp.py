@@ -24,7 +24,7 @@ def get_model_rgr(m_name):
     # plasmo_nlp
     return load_model_rgr(m_name)
     
-# model_activity = get_model_rgr("plasmo_nlp_model_activity")    
+model_activity = get_model_rgr("plasmo_nlp_model_activity")    
 
 st.title("🏥 Bacterial Activity and Intensity Prediction Dashboard")
 #st.link_button("Go to kaggle completion page", "https://www.kaggle.com/competitions/prediksi-biaya-operasional-cabang-odp-b-2-2026")
@@ -100,9 +100,9 @@ if submit_button:
     with result_box.container():
         # Make the prediction using PyCaret
         predictions_class = predict_model_cls(model_class, data=df,round=2)
-        # predictions_activity = predict_model_rgr(model_activity, data=df,round=2)
+        predictions_activity = predict_model_rgr(model_activity, data=df,round=2)
         prediction_label_class = predictions_class["prediction_label"].iloc[0]
-        # prediction_label_activity = predictions_activity["prediction_label"].iloc[0]
+        prediction_label_activity = predictions_activity["prediction_label"].iloc[0]
         
         # prediction_score_1 = predictions["prediction_score_1"].iloc[0]
         # prediction_score_0 = predictions["prediction_score_0"].iloc[0]
@@ -111,14 +111,13 @@ if submit_button:
         st.success("### Prediction Complete!")
         st.info("Bacterial Activity and Intensity Results:")
         st.metric(label="Class", value=prediction_label_class)
-        # st.metric(label="Activity", value=prediction_label_activity)
+        st.metric(label="Activity", value=prediction_label_activity)
         
         # st.metric(label="Risk Status Result", value=f"Class: {prediction_label}")
         # st.metric(label="Prediction Confidence Scores", value=f"Class 0 Score:{prediction_score_0}, Class 1 Score:{prediction_score_1}")
         st.info("Few useful plots for Class label:")
         st.image("plasmo_nlp_feature_class.png")
         st.image("plasmo_nlp_error_class.png")
-        # st.image("plasmo_nlp_class_reprot_class.png")
         
         st.info("Few useful plots for Activity label:")
         st.image("plasmo_nlp_feature_activity.png")
